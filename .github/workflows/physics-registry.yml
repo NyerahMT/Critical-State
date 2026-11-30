@@ -1,0 +1,33 @@
+name: Physics requirements registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/PHYSICS_BIBLE_V2.md'
+      - 'docs/physics_requirements_v2.json'
+      - 'tools/check_physics_registry.py'
+      - 'tools/test_physics_registry.py'
+      - '.github/workflows/physics-registry.yml'
+  pull_request:
+    paths:
+      - 'docs/PHYSICS_BIBLE_V2.md'
+      - 'docs/physics_requirements_v2.json'
+      - 'tools/check_physics_registry.py'
+      - 'tools/test_physics_registry.py'
+      - '.github/workflows/physics-registry.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/check_physics_registry.py
+      - run: python -m unittest discover -s tools -p test_physics_registry.py -v

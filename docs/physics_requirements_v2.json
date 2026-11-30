@@ -1,0 +1,2333 @@
+{
+  "schema_version": 1,
+  "specification": "docs/PHYSICS_BIBLE_V2.md",
+  "triage": "docs/PHYSICS_V2_BATCH_A_TRIAGE.md",
+  "source_baseline": "d6cb7361cf1ee66a38583de50389e54bd2d073dd",
+  "registry_created": "2026-11-30",
+  "scope_approval": null,
+  "requirements": [
+    {
+      "id": "ARC-01",
+      "requirement": "Headless core has no UI, rendering, wall-clock, network or platform lifecycle dependency.",
+      "required_evidence": "Headless build and deterministic run",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+          "start_line": 3,
+          "end_line": 7,
+          "note": "Android runtime imports; distinguish platform adapter from portable solver."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-02",
+      "requirement": "One canonical implementation per physical responsibility; legacy or alternate implementations are explicitly test-only.",
+      "required_evidence": "Source inventory and dependency graph",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-03",
+      "requirement": "Typed boundary contract separates commands, true state, measurements, derived outputs, and model-validity diagnostics.",
+      "required_evidence": "API and integration test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-04",
+      "requirement": "Each component declares owned state, ports, units, equations, parameters, validity domain, initialization and tests.",
+      "required_evidence": "Model registry and review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-05",
+      "requirement": "Simulation time is controlled by the engine; command ordering and event handling are reproducible.",
+      "required_evidence": "Replay test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-06",
+      "requirement": "No hidden direct mappings between player commands and physical outputs; all energy and material sources and sinks are accounted for.",
+      "required_evidence": "Trace audit and mutation tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-07",
+      "requirement": "Save/restore includes all physical and controller history, time, random state and model version; incompatible snapshots fail explicitly.",
+      "required_evidence": "Round-trip/restart tests",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+          "start_line": 66,
+          "end_line": 66,
+          "note": "Snapshot API alone is not a complete persistence contract."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ARC-08",
+      "requirement": "Existing Kotlin code is audited before choosing reuse, Kotlin Multiplatform, or a portable C/C++ core. One authoritative solver across targets.",
+      "required_evidence": "Architecture decision record (ADR), portability spike",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-01",
+      "requirement": "All state fields and parameters have units, sign, meaning and valid range; use double precision by default.",
+      "required_evidence": "Schema lint and dimensional review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+          "start_line": 35,
+          "end_line": 39,
+          "note": "Existing public property interface uses engineering-unit names; unit-policy review pending."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-02",
+      "requirement": "Every internal mass, energy and work exchange uses a shared signed transfer or algebraically identical paired terms.",
+      "required_evidence": "Closed-component and coupled ledger tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-03",
+      "requirement": "Flow reversal selects donor properties; near-zero flow is well-defined and does not create a discontinuity or divide-by-zero.",
+      "required_evidence": "Zero/reverse-flow test fixtures",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-04",
+      "requirement": "Document excluded storage/work terms and bound their significance for intended game use; no untracked compensating source.",
+      "required_evidence": "Energy-boundary review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-05",
+      "requirement": "Positive physical inventories and admissible thermodynamic states are preserved; no silent clamping, NaN replacement, state reset, or negative mass.",
+      "required_evidence": "Invariant and invalid-state tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+          "start_line": 184,
+          "end_line": 186,
+          "note": "Fallback mass handling requires explicit invariant policy."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "BAS-06",
+      "requirement": "Distinguish mathematical domain, component-model domain, and supported gameplay envelope; errors report which was exceeded.",
+      "required_evidence": "Domain policy and negative tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantState.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-01",
+      "requirement": "Validated property wrapper for pressure/temperature, pressure/enthalpy, and the inverse state pairs actually used by the engine.",
+      "required_evidence": "Published property checks and round trips",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-02",
+      "requirement": "Supported compressed-liquid, equilibrium-mixture and superheated-vapor states are classified correctly. Handle singular/unsupported boundary states explicitly; no saturation clipping.",
+      "required_evidence": "Phase and boundary matrix",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-03",
+      "requirement": "Fixed-volume storage closure uses consistent mass, energy and geometric volume; property recovery either converges within tolerance or rejects the trial step.",
+      "required_evidence": "State reconstruction tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-04",
+      "requirement": "Viscosity and thermal conductivity follow documented applicable public formulations; phase-dependent quantities are not invented or extended outside range.",
+      "required_evidence": "Transport reference checks",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-05",
+      "requirement": "Property errors are structured, include attempted input pair and domain; no silent extrapolation or fallback to arbitrary constants.",
+      "required_evidence": "Invalid-input tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-06",
+      "requirement": "Caching, interpolation or lookup tables, if used, preserve declared error limits and phase classification; optimized and reference paths agree.",
+      "required_evidence": "Grid and boundary comparisons",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PRP-07",
+      "requirement": "Pin library revision, property reference version, licensing, precision, and platform build settings.",
+      "required_evidence": "Dependency manifest",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [
+        {
+          "path": "app/build.gradle.kts",
+          "start_line": 1,
+          "end_line": 75,
+          "note": "Existing JVM property dependency is pinned; portable dependency selection and source manifest remain open."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-01",
+      "requirement": "Preserve the existing abstract prompt/delayed source states and finite actuator response; no direct command-to-power mapping.",
+      "required_evidence": "State/equation/code trace and analytic synthetic fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-02",
+      "requirement": "Source initialization solves all equilibrium residuals consistently; source-free and source-present cases are verified separately.",
+      "required_evidence": "Equilibrium fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-03",
+      "requirement": "Distinguish feedback mechanisms and their validity ranges; avoid overlapping temperature/density contributions or inconsistent reference states.",
+      "required_evidence": "Feedback dependency and sign review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-04",
+      "requirement": "Existing slow history/poison states and delayed heat groups have explicit units, initial histories and numerical test evidence.",
+      "required_evidence": "Synthetic equilibrium and history tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-05",
+      "requirement": "Delayed energy storage and release are reconciled with source energy accounting; no double-counting.",
+      "required_evidence": "Source energy ledger",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-06",
+      "requirement": "Reduced source shape and peak-factor outputs carry explicit approximation labels; no claim of spatial flux, resolved hot channels or predictive safety margins.",
+      "required_evidence": "Output semantics review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SRC-07",
+      "requirement": "Long-term depletion/burnup is not a v1 requirement; if exposed, label it a fictional campaign state rather than a validated physical prediction.",
+      "required_evidence": "Scope check",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/DecayHeat.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Neutronics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "THM-01",
+      "requirement": "Represent solid and coolant thermal storage separately, including the existing fuel/cladding abstraction.",
+      "required_evidence": "Isolated calorimetry fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "THM-02",
+      "requirement": "Document geometric and material assumptions; thermal resistance, heat capacity and conductance are finite and nonnegative in the intended domain.",
+      "required_evidence": "Parameter and dimensional checks",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "THM-03",
+      "requirement": "Each axial segment accounts for its local heat input, stored energy and transport consistently; spatial resolution is configurable/tested where practical.",
+      "required_evidence": "Segment ledger and refinement",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "THM-04",
+      "requirement": "Heat-transfer correlations carry geometry, phase, flow regime and applicable ranges; use a clearly labeled reduced model where appropriate.",
+      "required_evidence": "Correlation record and reference checks",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "THM-05",
+      "requirement": "Derived thermal indicators use the property service and actual modeled states; unavailable indicators are omitted or marked unavailable.",
+      "required_evidence": "Derived-output tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "HYD-01",
+      "requirement": "Retain separate loop flow states; document inventory ownership, mixing volumes, transport and the network closure.",
+      "required_evidence": "Topology/port inventory",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "HYD-02",
+      "requirement": "Friction and minor losses oppose signed flow and use consistent properties; handle zero and reverse flow without singularity.",
+      "required_evidence": "Passive pipe fixtures",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "HYD-03",
+      "requirement": "Gravitational/elevation terms and density variation are consistent with the declared abstraction; no hidden circulation command.",
+      "required_evidence": "Generic thermosiphon fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "HYD-04",
+      "requirement": "Mixing and split junctions conserve mass and energy; transport delay/storage is not double-counted.",
+      "required_evidence": "Network conservation fixture",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "HYD-05",
+      "requirement": "Pressure, temperature, inventory and flow states are mutually consistent; any reduced pressure/inventory approximation is explicit and tested.",
+      "required_evidence": "Closure audit",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PMP-01",
+      "requirement": "Pump head and mechanical power are driven by a bounded generic characteristic and rotor state, not a fixed flow assignment.",
+      "required_evidence": "Generic pump/loop operating-point test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PMP-02",
+      "requirement": "Rotor inertia, drive torque, drag and electrical demand are accounted for consistently; zero speed and unsupported reverse regimes are explicit.",
+      "required_evidence": "Rotor-energy and boundary tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "PMP-03",
+      "requirement": "Generic off-design validity limits are declared; detailed cavitation or reverse-quadrant performance is excluded unless independently justified.",
+      "required_evidence": "Domain test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VLV-01",
+      "requirement": "Liquid restrictions use signed pressure-flow behavior, finite travel/rate limits and appropriate fluid properties.",
+      "required_evidence": "Valve characteristic fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VLV-02",
+      "requirement": "Vapor restrictions use an applicable compressible formulation or documented bounded approximation, not incompressible liquid behavior.",
+      "required_evidence": "Generic gas restriction fixture",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VLV-03",
+      "requirement": "Leakage, stiction and saturation are explicit modeled effects, with separate actuator command and actual state.",
+      "required_evidence": "Actuator hysteresis/limit fixture",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VES-01",
+      "requirement": "Inventory vessel owns mass, internal energy and geometry; pressure and phase inventory are recovered consistently.",
+      "required_evidence": "Property reconstruction fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VES-02",
+      "requirement": "All heat and signed mass transfers, including any leak/drain permitted by the abstract model, carry energy consistently.",
+      "required_evidence": "Open-vessel ledger",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VES-03",
+      "requirement": "Level represents the documented geometry/phase abstraction; measurement dynamics are separate.",
+      "required_evidence": "Level/state comparison",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VES-04",
+      "requirement": "Inventory exchange with the primary network is conservative; a reduced inventory budget is acceptable only when labeled, bounded and verified.",
+      "required_evidence": "Coupled budget test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VES-05",
+      "requirement": "Do not assume equilibrium closure captures non-equilibrium behavior; any additional domain support is a documented design decision, not hidden extrapolation.",
+      "required_evidence": "Domain matrix",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PressurizerModel.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-01",
+      "requirement": "Independent heat exchanger channels retain primary storage and tube-wall thermal inertia.",
+      "required_evidence": "Isolated heat exchanger test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-02",
+      "requirement": "Secondary inventory has conservative mass/energy balances with feed, vapor export and any modeled drains.",
+      "required_evidence": "Secondary ledger",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-03",
+      "requirement": "Vapor production emerges from energy/state evolution rather than an imposed heat-to-flow percentage.",
+      "required_evidence": "Heat/flow perturbation fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-04",
+      "requirement": "Separate geometric inventory, mixture-level approximation and measured level; validate shrink/swell claims against applicable generic data or qualify as qualitative.",
+      "required_evidence": "Level response review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-05",
+      "requirement": "Outlet moisture, separation and blowdown assumptions are explicit; do not claim multi-zone/two-fluid fidelity if the actual model is lumped.",
+      "required_evidence": "State and scope review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "SG-06",
+      "requirement": "Component heat transfer degrades via physical parameter changes, not direct efficiency or power-score adjustments.",
+      "required_evidence": "Conductance mutation test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "STM-01",
+      "requirement": "Main steam header owns inventory and energy; branches exchange consistent mass and enthalpy.",
+      "required_evidence": "Header ledger",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "STM-02",
+      "requirement": "Admission, bypass or isolation components, if present, have documented bounded flow and actuator laws.",
+      "required_evidence": "Generic valve-network tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "TUR-01",
+      "requirement": "Expansion model uses thermodynamically consistent inlet/outlet states and bounded efficiency; document valid pressure/flow domain.",
+      "required_evidence": "Independent generic expansion fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "TUR-02",
+      "requirement": "Stages, moisture/reheat simplifications and extraction streams are explicit; each modeled stream appears in the mass/energy ledger.",
+      "required_evidence": "Stage topology and ledger",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "TUR-03",
+      "requirement": "Shaft inertia, mechanical losses and torque/power relationship are consistent, including near-zero speed.",
+      "required_evidence": "Shaft acceleration/energy fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "EL-01",
+      "requirement": "Generator conversion, breaker state and grid abstraction are separate from turbine heat conversion.",
+      "required_evidence": "Generic electrical boundary test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "EL-02",
+      "requirement": "Grid coupling does not create energy or imply detailed electromagnetic/transmission modeling; any synchronization behavior is fictional and documented.",
+      "required_evidence": "Energy and state-transition fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "EL-03",
+      "requirement": "Gross, auxiliary and net power are derived from the same ledger; cumulative electrical energy integrates actual net export.",
+      "required_evidence": "Accounting test",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CND-01",
+      "requirement": "Condenser inventory, heat rejection and phase-state recovery are physically and numerically consistent in the supported envelope.",
+      "required_evidence": "Generic condensing-volume fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CND-02",
+      "requirement": "Cooling boundary temperature/flow and heat transfer determine sink behavior; any non-condensable contribution is explicitly modeled or excluded.",
+      "required_evidence": "Cooling-boundary sensitivity fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CND-03",
+      "requirement": "Condensate/hotwell inventory is not counted twice in combined storage or transfers; pressure floor cannot silently create/destroy energy.",
+      "required_evidence": "Boundary and conservation tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "FW-01",
+      "requirement": "Feedwater inventory, pump/valve flow, energy and any modeled heating are conservative across components.",
+      "required_evidence": "Closed secondary-cycle fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "FW-02",
+      "requirement": "Extraction heating and return flows, where modeled, reconcile turbine and feedwater energy; no free heat.",
+      "required_evidence": "Extraction ledger",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/TurbineGenerator.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CTL-01",
+      "requirement": "Actuator dynamics and control laws run on simulation time; integrators, saturation, rate limits, anti-windup and mode transitions are explicit.",
+      "required_evidence": "Generic step and saturation fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CTL-02",
+      "requirement": "Automatic and manual modes have deterministic transfer semantics; controller state is persisted.",
+      "required_evidence": "Mode/replay tests",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "CTL-03",
+      "requirement": "Separate controller target, command, actual actuator state and process response; controllers cannot directly set physical outputs.",
+      "required_evidence": "Causal interface review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "INS-01",
+      "requirement": "Measurements derive from true state through explicitly defined dynamic response, units, bounds and optional reproducible noise/bias.",
+      "required_evidence": "Sensor step and seed tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/InstrumentationProtection.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "INS-02",
+      "requirement": "UI and control consumers receive the appropriate measurement channel; diagnostics use true state. Missing/invalid measurements are not fabricated.",
+      "required_evidence": "Routing and fault tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/InstrumentationProtection.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "INS-03",
+      "requirement": "Indicator/gauge animation is presentation only; physical measurement dynamics remain inside the engine.",
+      "required_evidence": "API and replay tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/InstrumentationProtection.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "INS-04",
+      "requirement": "Generic interlocks, delay, voting and latching if present are deterministic and clearly fictional; no actual station settings or procedures.",
+      "required_evidence": "State-machine fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/OperatorGlass.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/InstrumentationProtection.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DEG-01",
+      "requirement": "Degradation, if part of v1 gameplay, changes bounded modeled properties (e.g. conductance, resistance, mechanical loss).",
+      "required_evidence": "Monotonic parameter effect fixture",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DEG-02",
+      "requirement": "Wear, repair and stochastic events have explicit units/time basis and seeded replay; uncalibrated lifetime predictions are not presented as engineering facts.",
+      "required_evidence": "Replay and parameter tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Hydraulics.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ECO-01",
+      "requirement": "Economic ledger consumes integrated net energy and versioned fictional prices/costs. Finance or scoring cannot feed back as undocumented physical coefficients.",
+      "required_evidence": "Accounting fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "ECO-02",
+      "requirement": "Economic and maintenance modules are separable from physics acceptance; omitted gameplay systems are explicitly recorded, not counted as missing thermodynamics.",
+      "required_evidence": "Dependency review",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-01",
+      "requirement": "Separate simulation clock, internal solver steps, controller sampling, logging and presentation cadence.",
+      "required_evidence": "Clock tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-02",
+      "requirement": "Each state group has justified integrator, error scale and valid step range; stiff-state handling verified against an independent solver on synthetic fixtures.",
+      "required_evidence": "Method record and reference comparisons",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-03",
+      "requirement": "Coupling error is measured; one-pass splitting is accepted only when refinement demonstrates adequate accuracy.",
+      "required_evidence": "Coupling refinement results",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-04",
+      "requirement": "Consistent initialization solves coupled residuals; initialization failure is explicit. No post-init target forcing.",
+      "required_evidence": "Initialization fixtures",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-05",
+      "requirement": "Accepted states meet finite-value and physical invariants; rejected steps roll back all state, events, controller integrals and random advances.",
+      "required_evidence": "Fault-injection tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-06",
+      "requirement": "Boundary discontinuities and discrete events have deterministic ordering and documented localization accuracy.",
+      "required_evidence": "Event-time tests",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-07",
+      "requirement": "Time acceleration changes the amount of simulated time advanced, not physical law or accepted accuracy.",
+      "required_evidence": "1x/10x/60x same-time comparison",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-08",
+      "requirement": "No unreported numerical corrections; diagnostic records identify invalid state, module, time, attempted input and correction/rejection.",
+      "required_evidence": "Diagnostic tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+          "start_line": 61,
+          "end_line": 63,
+          "note": "Continuation guard exists; review generic error reporting and trial-step rejection."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-09",
+      "requirement": "Repeated identical runs on a fixed build produce identical event sequences and state outputs; cross-platform floating-point parity is tolerance-based.",
+      "required_evidence": "Replay/parity artifacts",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-10",
+      "requirement": "Checkpoint/restart reproduces continuation including delayed history, controls, ledger and external boundary schedule.",
+      "required_evidence": "Split-run equivalence",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "NUM-11",
+      "requirement": "All long runs report step counts, rejected steps, error metrics, invalid-property calls, and ledger residuals; logs are machine-readable.",
+      "required_evidence": "CI artifact schema",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/CoreThermal.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/ReactorSimulator.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/Secondary.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-01",
+      "requirement": "Versioned data definition is separate from governing code; every nontrivial parameter is traceable and unit-tagged.",
+      "required_evidence": "Manifest coverage check",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+          "start_line": 119,
+          "end_line": 169,
+          "note": "Existing partial parameter provenance map."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-02",
+      "requirement": "Synthetic, estimated and calibrated values are explicitly labeled; no claim of real facility equivalence.",
+      "required_evidence": "Provenance lint",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-03",
+      "requirement": "Record each model's supported domain and limitations; unsupported commands/states are handled explicitly at the game boundary.",
+      "required_evidence": "Envelope manifest and domain tests",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-04",
+      "requirement": "Calibration and independent evaluation use separate datasets/fixtures where practical; disclose when not possible.",
+      "required_evidence": "Evidence registry",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-05",
+      "requirement": "Physical uncertainty, parameter uncertainty, numerical error and reference uncertainty are reported separately.",
+      "required_evidence": "Uncertainty review",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-06",
+      "requirement": "Influential parameter sensitivities are examined for generic fixtures and documented; no false precision.",
+      "required_evidence": "Sensitivity report",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "DAT-07",
+      "requirement": "Source references are pinned with exact edition/section/test data and licensing before adoption; public availability does not imply validation.",
+      "required_evidence": "Source manifest",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        "THIRD_PARTY_NOTICES.md",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/PlantConfig.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-01",
+      "requirement": "Build a machine-readable requirement registry with status, owner, source pointer, test IDs, evidence and approved disposition.",
+      "required_evidence": "Registry lint",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-02",
+      "requirement": "Each component has unit, boundary, conservation and invalid-input cases as applicable.",
+      "required_evidence": "Test inventory",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-03",
+      "requirement": "Test independent reference calculations and solver refinement, not only regression against previous outputs.",
+      "required_evidence": "Oracle evidence",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-04",
+      "requirement": "Whole-system fixture suite covers nominal hold, bounded fictional load/cooling changes, component isolation/recovery within supported domain, restart/replay and extended runtime.",
+      "required_evidence": "Integration artifacts",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-05",
+      "requirement": "External physical comparison is scoped to the actual component/model and data applicability; qualitative evidence is labeled qualitative.",
+      "required_evidence": "Validation report",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-06",
+      "requirement": "Explicit per-scenario inputs, duration, expected outputs, tolerances, scales and validity policy are committed before evidence generation.",
+      "required_evidence": "Fixture manifests",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-07",
+      "requirement": "Expected-failure tests assert structured rejection; unsupported scenarios cannot be counted as physically validated.",
+      "required_evidence": "Negative test results",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-08",
+      "requirement": "Tests assert conservation, physical invariants, domain limits and event sequencing throughout trajectories, not only final values.",
+      "required_evidence": "Time-series report",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [
+        {
+          "path": "app/src/main/java/com/nyerahworks/criticalstate/sim/LongTermModels.kt",
+          "start_line": 245,
+          "end_line": 269,
+          "note": "Aggregate ledger baseline and signed residual calculation require independent generic accounting checks."
+        }
+      ],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-09",
+      "requirement": "CI fails on any mandatory failure, missing evidence or skipped mandatory test; known issues stay open.",
+      "required_evidence": "CI policy",
+      "status": "PARTIAL",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "VER-10",
+      "requirement": "Independent reviewer or separate verification pass reconciles equations, code, test oracle and evidence before physics lock.",
+      "required_evidence": "Review record",
+      "status": "NOT_AUDITED",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/src/test/java/com/nyerahworks/criticalstate/Item7OperatorGlassAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item10FinalValidationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item2AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item3AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item4AcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item5SaturationEnvelopeAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item6TurbineTripCouplingAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item8PeakFactorFluxAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/Item9DecayHeatAcceptanceTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/PhysicsVerificationTest.kt",
+        "app/src/test/java/com/nyerahworks/criticalstate/sim/ReactorSimulatorTest.kt",
+        "docs/FIDELITY_LOCK_0_5.md"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-01",
+      "requirement": "Portable solver builds for headless CI and native arm64 iOS from the same canonical physics sources or a tested shared compiled module.",
+      "required_evidence": "Reproducible build artifacts",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-02",
+      "requirement": "Minimal nonvisual iOS harness runs the same fixture definitions and exports diagnostics without network access.",
+      "required_evidence": "Device run",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-03",
+      "requirement": "Validate simulator/device parity, precision, serialization, event timing and threading; simulation never depends on UI frame rate.",
+      "required_evidence": "Parity and concurrency tests",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-04",
+      "requirement": "Measure baseline real-time factor, memory footprint, CPU usage and sustained thermal behavior on named physical hardware; set supported-device policy from evidence.",
+      "required_evidence": "Device performance report",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-05",
+      "requirement": "Lifecycle pause/resume, interrupt and save behavior maintain coherent simulation time and state.",
+      "required_evidence": "Lifecycle tests",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    },
+    {
+      "id": "IOS-06",
+      "requirement": "Build and signing instructions, dependency licenses and release artifact policy are documented. App Store approval is not a physics completion gate.",
+      "required_evidence": "Release checklist",
+      "status": "MISSING",
+      "applicability": "PENDING",
+      "owner": null,
+      "candidate_paths": [
+        ".github/workflows/android.yml",
+        "app/build.gradle.kts",
+        "app/src/main/java/com/nyerahworks/criticalstate/SimulationRuntime.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/FixedVolumeThermo.kt",
+        "app/src/main/java/com/nyerahworks/criticalstate/sim/WaterProperties.kt",
+        "settings.gradle.kts"
+      ],
+      "observations": [],
+      "trace": [],
+      "fixtures": [],
+      "evidence": [],
+      "approval": null
+    }
+  ]
+}
